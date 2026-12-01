@@ -30,6 +30,14 @@ static int raw_hid_received_event_listener(const zmk_event_t *eh) {
         LOG_INF("display_process_raw_hid_data - received data_type %u", event->data[0]);
 		zmk_keymap_layer_to(0);
     }
+	if (event->data[0]==10) {
+        LOG_INF("display_process_raw_hid_data - received data_type %u", event->data[0]);
+		zmk_keymap_layer_activate(1);
+    }
+	if (event->data[0]==11) {
+        LOG_INF("display_process_raw_hid_data - received data_type %u", event->data[0]);
+		zmk_keymap_layer_deactivate(1);
+    }
 
     return ZMK_EV_EVENT_BUBBLE;
 }
